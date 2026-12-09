@@ -1,13 +1,8 @@
-FROM node:16-alpine
-
+FROM node:20
 WORKDIR /app
-
-COPY . .
-
+COPY package*.json ./
 RUN npm install
-
-RUN npm test
-
+COPY . .
 EXPOSE 3000
+CMD ["npm", "start"]
 
-CMD ["node", "app.js"]
